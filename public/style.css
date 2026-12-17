@@ -167,6 +167,31 @@ nav ul.nav a:focus-visible {
   display: none;
 }
 
+.featured-project-section {
+  margin: 1.75rem 0 2rem;
+}
+
+.featured-project-section h2 {
+  margin-bottom: 0.9rem;
+}
+
+.featured-project .project-meta {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  opacity: 0.65;
+}
+
+.featured-project h3 {
+  margin: 0 0 0.65rem;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1rem;
+}
+
 
 /* ========================================
    MUSIC SECTION
