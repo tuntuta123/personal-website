@@ -59,6 +59,7 @@ nav ul.nav {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  width: 100%;
   gap: 0.5rem 1.5rem;
   padding: 0 0 0.75rem;
   margin: 1rem 0 2rem;
@@ -78,7 +79,9 @@ nav ul.nav a:hover {
   text-decoration: underline;
 }
 
-nav ul.nav .theme-item {
+/* push only the theme control to the far right */
+nav ul.nav > li.theme-item,
+nav ul.nav > li:has(#theme-toggle) {
   margin-left: auto;
 }
 
@@ -335,10 +338,6 @@ nav ul.nav .theme-item {
 
   nav ul.nav {
     gap: 0.5rem 1rem;
-  }
-
-  nav ul.nav .theme-item {
-    margin-left: 0;
   }
 
   .track img {
