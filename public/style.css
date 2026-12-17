@@ -53,21 +53,16 @@ button {
   cursor: pointer;
 }
 
-#theme-toggle {
-  margin-top: 2rem;
-  padding: 0.5rem 1rem;
-}
-
 /* navigation */
 nav ul.nav {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem;
-  padding: 0;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0 0 0.75rem;
   margin: 1rem 0 2rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid #444;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent);
 }
 
 nav ul.nav li {
@@ -81,6 +76,28 @@ nav ul.nav a {
 
 nav ul.nav a:hover {
   text-decoration: underline;
+}
+
+nav ul.nav .theme-item {
+  margin-left: auto;
+}
+
+#theme-toggle {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  opacity: 0.7;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+#theme-toggle:hover {
+  opacity: 1;
 }
 
 /* project filters */
@@ -317,7 +334,11 @@ nav ul.nav a:hover {
   }
 
   nav ul.nav {
-    gap: 0.75rem;
+    gap: 0.5rem 1rem;
+  }
+
+  nav ul.nav .theme-item {
+    margin-left: 0;
   }
 
   .track img {
@@ -336,27 +357,4 @@ nav ul.nav a:hover {
   .favorite-albums .album small {
     font-size: 0.7rem;
   }
-
-  
-}
-
-.theme-item {
-  margin-left: auto;
-}
-
-#theme-toggle {
-  border: none;
-  padding: 0;
-  margin: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  font-size: 0.8rem;
-  opacity: 0.65;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-#theme-toggle:hover {
-  opacity: 1;
 }
