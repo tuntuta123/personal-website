@@ -1,8 +1,4 @@
-
-/* ========================================
-   THEME
-======================================== */
-
+/* theme */
 html.dark {
   background: #1e1e1e;
   color: #eee;
@@ -15,24 +11,12 @@ html.light {
   color-scheme: light;
 }
 
-
-/* ========================================
-   BASE
-======================================== */
-
+/* base */
 * {
   box-sizing: border-box;
 }
 
 body {
-  /*font-family:
-    /*"SFMono-Regular",
-    "Consolas",
-    "Liberation Mono",
-    "Menlo",
-    "Monaco",
-    monospace;*/
-
   max-width: 700px;
   margin: 0 auto;
   padding: 2rem;
@@ -46,24 +30,26 @@ h1 {
 
 a {
   color: #4dabf7;
-  font-weight: 600;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 a:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }
 
-
-/* ========================================
-   BUTTONS
-======================================== */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #4dabf7;
+  outline-offset: 3px;
+}
 
 button {
   font: inherit;
   color: inherit;
   background: transparent;
   border: 1px solid currentColor;
+  padding: 0.3rem 0.7rem;
   cursor: pointer;
 }
 
@@ -72,20 +58,14 @@ button {
   padding: 0.5rem 1rem;
 }
 
-
-/* ========================================
-   NAVIGATION
-======================================== */
-
+/* navigation */
 nav ul.nav {
   list-style: none;
-  padding: 0;
-  margin: 16px 0 20px;
-
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
+  gap: 1.5rem;
+  padding: 0;
+  margin: 1rem 0 2rem;
 }
 
 nav ul.nav li {
@@ -93,121 +73,91 @@ nav ul.nav li {
 }
 
 nav ul.nav a {
-  display: inline-block;
-  text-decoration: none;
   color: inherit;
-
-  padding: 8px 12px;
-  border-radius: 999px;
-
-  border: 1px solid transparent;
-  background: transparent;
-
-  transition:
-    color 120ms ease,
-    background-color 120ms ease,
-    border-color 120ms ease;
+  text-decoration: none;
 }
 
 nav ul.nav a:hover {
-  color: #064e3b;
-  background: rgba(6, 78, 59, 0.04);
-  border-color: rgba(6, 78, 59, 0.08);
-  box-shadow: none;
+  text-decoration: underline;
 }
 
-nav ul.nav a:focus-visible {
-  outline: 2px solid #4dabf7;
-  outline-offset: 2px;
-}
-
-
-/* ========================================
-   PROJECT FILTERS
-======================================== */
-
+/* project filters */
 .filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin: 16px 0 20px;
+  gap: 0.5rem;
+  margin: 1.5rem 0 2rem;
 }
 
 .filter-btn {
-  padding: 8px 12px;
-  border-radius: 999px;
   opacity: 0.7;
 }
 
 .filter-btn[aria-pressed="true"] {
   opacity: 1;
+  font-weight: bold;
 }
 
-
-/* ========================================
-   PROJECTS
-======================================== */
-
+/* projects: plain entries rather than cards */
 .projects {
-  display: grid;
-  gap: 12px;
+  display: block;
+}
+
+.projects h2 {
+  margin: 2rem 0 1rem;
 }
 
 .project-card {
-  padding: 12px;
-  border: 1px solid color-mix(
-    in srgb,
-    currentColor 20%,
-    transparent
-  );
-  border-radius: 12px;
+  padding: 0 0 1.25rem;
+  margin: 0 0 1.5rem;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.project-card h3 {
+  margin: 0 0 0.75rem;
+}
+
+.project-card p {
+  margin: 0.7rem 0;
 }
 
 .hidden {
   display: none;
 }
 
+/* featured project */
 .featured-project-section {
-  margin: 1.75rem 0 2rem;
+  margin: 2rem 0 2.5rem;
 }
 
 .featured-project-section h2 {
-  margin-bottom: 0.9rem;
+  margin-bottom: 1rem;
 }
 
 .featured-project .project-meta {
+  font-size: 0.85rem;
+  opacity: 0.7;
   margin: 0 0 0.5rem;
-  font-size: 0.8rem;
-  opacity: 0.65;
-}
-
-.featured-project h3 {
-  margin: 0 0 0.65rem;
 }
 
 .project-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1.5rem;
+  gap: 1.5rem;
   margin-top: 1rem;
 }
 
-
-/* ========================================
-   MUSIC SECTION
-======================================== */
-
+/* music */
 .music-section {
   margin-top: 3rem;
-  width: 100%;
-  min-width: 0;
+}
+
+.section-label {
+  font-size: 0.85rem;
+  opacity: 0.7;
 }
 
 .section-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
   margin-bottom: 1rem;
 }
 
@@ -216,59 +166,32 @@ nav ul.nav a:focus-visible {
   margin: 0;
 }
 
-.section-label {
-  font-size: 0.75rem;
-  opacity: 0.6;
-}
-
-
-/* ========================================
-   NOW PLAYING
-======================================== */
-
 .now-playing {
-  width: 100%;
   padding: 1rem;
-
-  border: 1px solid color-mix(
-    in srgb,
-    currentColor 18%,
-    transparent
-  );
-
-  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
 }
 
 .music-status {
   display: flex;
   align-items: center;
-  gap: 8px;
-
+  gap: 0.5rem;
   margin-bottom: 1rem;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   opacity: 0.7;
 }
 
 .status-dot {
   display: inline-block;
   flex-shrink: 0;
-
   width: 7px;
   height: 7px;
-
   border-radius: 50%;
   background: #888;
 }
 
 .status-dot.playing {
   background: #1db954;
-  box-shadow: 0 0 7px rgba(29, 185, 84, 0.3);
 }
-
-
-/* ========================================
-   CURRENT TRACK
-======================================== */
 
 .track {
   display: flex;
@@ -279,204 +202,88 @@ nav ul.nav a:focus-visible {
 
 .track img {
   display: block;
-
   width: 72px;
   height: 72px;
-
   flex-shrink: 0;
   object-fit: cover;
-  border-radius: 5px;
 }
 
 .track-info {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-
+  gap: 0.25rem;
   min-width: 0;
-  gap: 4px;
 }
 
 .track-info a {
   color: inherit;
-  font-size: 0.95rem;
-  font-weight: 600;
-
+  font-weight: bold;
   overflow-wrap: anywhere;
 }
 
-.track-info a:hover {
-  color: #4dabf7;
-}
-
 .track-info span {
-  font-size: 0.8rem;
-  opacity: 0.65;
+  font-size: 0.85rem;
+  opacity: 0.7;
 }
 
-
-/* ========================================
-   FAVORITE ALBUMS
-======================================== */
-
+/* favorite albums */
 .favorites-heading {
-  font-size: 0.9rem;
-  font-weight: 500;
-
-  margin: 1.8rem 0 1rem;
+  font-size: 1rem;
+  font-weight: normal;
+  margin: 2rem 0 1rem;
 }
 
 .favorite-albums {
   display: grid;
-
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
-
-  width: 100%;
-  min-width: 0;
 }
 
 .favorite-albums .album {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-
+  gap: 0.2rem;
   min-width: 0;
-  gap: 3px;
-
   color: inherit;
-  font-weight: normal;
   text-decoration: none;
 }
 
 .favorite-albums .album img {
   display: block;
-
   width: 100%;
-  height: auto;
   aspect-ratio: 1 / 1;
-
   object-fit: cover;
-  border-radius: 6px;
-
-  transition:
-    opacity 150ms ease,
-    transform 150ms ease;
-}
-
-.favorite-albums .album:hover img {
-  opacity: 0.8;
-  transform: translateY(-2px);
 }
 
 .favorite-albums .album span {
-  font-size: 0.8rem;
-  font-weight: 600;
-
-  margin-top: 5px;
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: bold;
   overflow-wrap: anywhere;
 }
 
 .favorite-albums .album small {
-  font-size: 0.7rem;
-  line-height: 1.5;
-  opacity: 0.6;
+  font-size: 0.75rem;
+  opacity: 0.7;
 }
 
 .favorite-albums .album:hover span {
-  color: #4dabf7;
+  text-decoration: underline;
 }
 
-
-/* ========================================
-   RESPONSIVE
-======================================== */
-
-@media (max-width: 480px) {
-  body {
-    padding: 1.25rem;
-  }
-
-  h1 {
-    font-size: 1.6rem;
-  }
-
-  nav ul.nav {
-    gap: 4px;
-  }
-
-  nav ul.nav a {
-    padding: 6px 8px;
-    font-size: 0.85rem;
-  }
-
-  .music-section {
-    margin-top: 2rem;
-  }
-
-  .section-label {
-    display: none;
-  }
-
-  .now-playing {
-    padding: 0.85rem;
-  }
-
-  .track img {
-    width: 64px;
-    height: 64px;
-  }
-
-  .favorite-albums {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.6rem;
-  }
-
-  .favorite-albums .album span {
-    font-size: 0.7rem;
-  }
-
-  .favorite-albums .album small {
-    font-size: 0.65rem;
-  }
-}
-
-
-/* ========================================
-   REDUCED MOTION
-======================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .favorite-albums .album img,
-  nav ul.nav a {
-    transition: none;
-  }
-
-  .favorite-albums .album:hover img {
-    transform: none;
-  }
-}
-
-
-/* CV page */
-
+/* cv and now pages */
 .cv-section {
   margin-top: 3rem;
 }
 
 .cv-section h2 {
   font-size: 1.3rem;
-  font-weight: 600;
   margin-bottom: 0.5rem;
 }
 
 .cv-section p {
-  font-size: 0.9rem;
-  opacity: 0.65;
+  opacity: 0.7;
 }
-
-
-/* Now page */
 
 .now-section {
   margin-top: 2rem;
@@ -488,12 +295,43 @@ nav ul.nav a:focus-visible {
 
 .now-date {
   font-size: 0.85rem;
-  opacity: 0.65;
+  opacity: 0.7;
 }
 
 .now-updated {
   margin-top: 2.5rem;
   font-size: 0.8rem;
-  opacity: 0.5;
+  opacity: 0.6;
 }
 
+/* small screens */
+@media (max-width: 480px) {
+  body {
+    padding: 1.25rem;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  nav ul.nav {
+    gap: 0.75rem;
+  }
+
+  .track img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .favorite-albums {
+    gap: 0.6rem;
+  }
+
+  .favorite-albums .album span {
+    font-size: 0.75rem;
+  }
+
+  .favorite-albums .album small {
+    font-size: 0.7rem;
+  }
+}
