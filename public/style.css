@@ -66,6 +66,8 @@ nav ul.nav {
   gap: 1.5rem;
   padding: 0;
   margin: 1rem 0 2rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #444;
 }
 
 nav ul.nav li {
@@ -334,4 +336,27 @@ nav ul.nav a:hover {
   .favorite-albums .album small {
     font-size: 0.7rem;
   }
+
+  
+}
+
+.theme-item {
+  margin-left: auto;
+}
+
+#theme-toggle {
+  border: none;
+  padding: 0;
+  margin: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.8rem;
+  opacity: 0.65;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#theme-toggle:hover {
+  opacity: 1;
 }
